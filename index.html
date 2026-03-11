@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mriganshu Malla - CS & AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div id="loader">
+  <h1 class="loader-title">Loading Portfolio</h1>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<nav>
+  <a href="index.html#hero" class="logo active">Home</a>
+  <ul class="nav-links">
+    <li><a href="index.html#projects">Projects</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="resume.html">Resume</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <canvas id="neural"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">Open to Computer/AI Engineer Jobs</div>
+    <h1 class="hero-name">
+      <span class="ac1">Mriganshu</span><br/>
+      <span class="ac2">Malla</span>
+    </h1>
+    <p class="hero-sub">I am a Computer Science graduate with a strong interest in software engineering, data analytics, and AI-driven systems. My background combines hands-on experience in data analytics, business intelligence, and software development, where I have worked with Power BI, SSRS, Azure Databricks, and languages including Python, C#, and Java to analyze data, build scalable solutions, and automate workflows. Through my projects, I focus on building practical systems that solve real-world problems, including a Greenhouse AI Job Applier built with Python and Playwright that searches job listings, interacts with web forms, fills application fields dynamically, and manages application workflows. I enjoy working at the intersection of data, automation, and intelligent systems, and I am especially interested in opportunities where I can build tools that improve efficiency and decision-making.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-glow">See My Work</a>
+      <a href="resume.html" class="btn btn-outline">View Resume</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="about">
+  <div class="section-wrap">
+    <div class="sec-label reveal">
+      <span class="sec-num">01 //</span>
+      <h2 class="sec-title">About Me</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p><strong>Hey - I am Mriganshu Malla, a Computer Science graduate from UCF</strong> focused on AI systems, data platforms, and workflow automation.</p>
+        <p>At Vertical Bridge, I built Azure ETL pipelines, modeled star-schema datasets in Databricks, and shipped Power BI reporting that reduced manual HR audit work by 4-6 hours per week.</p>
+        <p>At Memorial Healthcare System, I developed SSIS and SQL Server reporting pipelines for care-gap analytics, improving data consistency across claims and lab data sources.</p>
+        <div class="hero-cta compact">
+          <a href="resume.html" class="btn btn-glow">Open Resume</a>
+          <a href="assets/resume.pdf" class="btn btn-outline" download>Download PDF</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-num">B.S.</div><div class="stat-label">CS at UCF (Dec 2025)</div></div>
+          <div class="stat-box"><div class="stat-num">AI-102</div><div class="stat-label">Azure AI Engineer</div></div>
+          <div class="stat-box"><div class="stat-num">2</div><div class="stat-label">Tech Internships</div></div>
+          <div class="stat-box"><div class="stat-num">3.58</div><div class="stat-label">GPA</div></div>
+        </div>
+      </div>
+      <div class="model-card reveal" style="transition-delay:0.15s">
+        <div class="mc-header">
+          <span class="mc-badge">v2026</span>
+        </div>
+        <div class="mc-row"><span class="mc-key">Name</span><span class="mc-val">"Mriganshu Malla"</span></div>
+        <div class="mc-row"><span class="mc-key">Degree</span><span class="mc-val">"B.S. Computer Science"</span></div>
+        <div class="mc-row"><span class="mc-key">University</span><span class="mc-val">"University of Central Florida"</span></div>
+        <div class="mc-row"><span class="mc-key">Focus</span><span class="mc-val hot">"AI / Data Engineering / Automation"</span></div>
+        <div class="mc-row"><span class="mc-key">Certifications</span><span class="mc-val">["AI-102","AI-900","AZ-900"]</span></div>
+        <div class="mc-row"><span class="mc-key">Tools</span><span class="mc-val">"Azure, Databricks, Power BI, SQL Server"</span></div>
+        <div class="mc-row"><span class="mc-key">Status</span><span class="mc-val live">available</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="projects">
+  <div class="section-wrap">
+    <div class="sec-label reveal">
+      <span class="sec-num">02 //</span>
+      <h2 class="sec-title">Projects</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="projects-grid">
+      <article class="p-card reveal">
+        <div class="project-image-container">
+          <img class="project-image" src="assets/greenhouse-job-bot-demo.png" alt="Greenhouse Job Bot demo screenshot"/>
+        </div>
+        <div class="project-card-body">
+          <div class="p-title"><a href="greenhouse-job-bot.html" class="p-title-link">Greenhouse Job Bot</a></div>
+          <p class="p-desc">Playwright + Python automation for MyGreenhouse job applications.</p>
+          <div class="p-tags">
+            <span class="p-tag">Python</span><span class="p-tag">Playwright</span><span class="p-tag">Automation</span><span class="p-tag">Logging</span>
+          </div>
+          <p class="p-desc">Automates search filters, supports dry-run/live-run, auto-fills custom Q and A with memory, and stores logs, CSV output, and screenshots for debugging.</p>
+        </div>
+        <div class="project-card-footer">
+          <div class="project-card-actions">
+            <a href="https://github.com/Migu22/job_bot_greenhouse" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://youtu.be/ziqVJKnnpzw" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Demo Video</a>
+            <a href="greenhouse-job-bot.html" class="btn btn-glow">View Project</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<footer>
+  <span><span class="status-dot"></span>Open to opportunities - 2026</span>
+  <span>Designed and built by Mriganshu Malla</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Greenhouse Job Bot - Mriganshu Malla</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div id="loader">
+  <h1 class="loader-title">Loading Project</h1>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<nav>
+  <a href="index.html#hero" class="logo">Home</a>
+  <ul class="nav-links">
+    <li><a href="index.html#projects" class="active">Projects</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="resume.html">Resume</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-content">
+    <div class="hero-badge">Project Detail</div>
+    <h1 class="page-title">Greenhouse Job Bot</h1>
+    <p class="page-subtitle">Playwright-based automation for MyGreenhouse applications, with dry-run safety, custom-answer memory, CSV logging, and review screenshots.</p>
+    <div class="hero-cta">
+      <a href="https://github.com/Migu22/job_bot_greenhouse" class="btn btn-glow" target="_blank" rel="noopener noreferrer">View GitHub</a>
+      <a href="https://youtu.be/ziqVJKnnpzw" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Watch Demo</a>
+      <a href="index.html#projects" class="btn btn-outline">Back to Projects</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-wrap">
+    <div class="sec-label reveal">
+      <span class="sec-num">01 //</span>
+      <h2 class="sec-title">Overview</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="detail-grid">
+      <div class="content-card reveal overview-card-centered">
+        <p class="body-copy"><strong>Innovative solution to repetitive job applications.</strong></p>
+        <p class="body-copy">Greenhouse Job Bot uses Python and Playwright to automate MyGreenhouse applications, making it easier to search roles, fill repeated questions, and review results without manually repeating the same workflow every time.</p>
+        <p class="body-copy">The project combines browser automation, resilient form handling, answer memory, and runtime logging into one maintainable workflow. Instead of treating the application process like a single script, it breaks the system into clear pieces for browser startup, Greenhouse navigation, question matching, file-backed configuration, and output tracking. That structure made it easier to debug brittle fields, preserve autofilled answers when Greenhouse already had the right value, and support dry-run testing before any real submission.</p>
+        <ul class="detail-list">
+          <li>Handles Greenhouse login and the email security-code step</li>
+          <li>Searches jobs by keyword and applies board filters automatically</li>
+          <li>Supports dry-run and live-run execution modes</li>
+          <li>Uses `custom_answers.json` plus learned answer memory</li>
+          <li>Captures `jobs.csv`, `logs.csv`, and before/after screenshots for debugging</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-wrap">
+    <div class="sec-label reveal">
+      <span class="sec-num">02 //</span>
+      <h2 class="sec-title">What Problem Is It Solving?</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="detail-grid">
+      <div class="content-card reveal">
+        <p class="body-copy">Applying to multiple Greenhouse roles manually takes significant time when the work is mostly repeated form filling. The same profile data, authorization answers, dropdown selections, and custom responses appear again and again across applications.</p>
+        <ul class="detail-list">
+          <li>Repeated applications waste time on the same profile and authorization fields</li>
+          <li>Question wording changes slightly across boards and breaks naive autofill</li>
+          <li>Without logs and screenshots, it is hard to debug failed runs</li>
+          <li>Submitting blindly is risky, so a dry-run review workflow matters</li>
+        </ul>
+      </div>
+      <div class="content-card reveal" style="transition-delay:0.1s">
+        <p class="body-copy">The core challenge was not just clicking buttons. The bot had to preserve Greenhouse autofill when it was already correct, handle brittle combobox and checkbox widgets, and still leave a clear trail in CSV outputs and screenshots.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-wrap">
+    <div class="sec-label reveal">
+      <span class="sec-num">03 //</span>
+      <h2 class="sec-title">Solution</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="content-card reveal section-intro">
+      <p class="body-copy">Greenhouse Job Bot simplifies the application process through a straightforward 5-step flow. Start in dry-run mode, search the jobs you want, let the bot fill known answers, and review the result before any real submit.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-card reveal">
+        <div class="process-label">Security Code Screen</div>
+        <span class="process-step">1</span>
+        <h3 class="process-title">Sign In</h3>
+        <p class="body-copy">Launch Chromium, log into MyGreenhouse, and complete the security-code step from email.</p>
+      </div>
+      <div class="process-card reveal" style="transition-delay:0.05s">
+        <div class="process-label">Jobs Search View</div>
+        <span class="process-step">2</span>
+        <h3 class="process-title">Search Jobs</h3>
+        <p class="body-copy">Search by keyword and apply filters for date posted, work type, and employment type.</p>
+      </div>
+      <div class="process-card reveal" style="transition-delay:0.1s">
+        <div class="process-label">Application Page</div>
+        <span class="process-step">3</span>
+        <h3 class="process-title">Open Application</h3>
+        <p class="body-copy">Open the job detail page, detect `Apply` or `Autofill with MyGreenhouse`, and wait for the form to load.</p>
+      </div>
+      <div class="process-card reveal" style="transition-delay:0.15s">
+        <div class="process-label">Custom Answer Engine</div>
+        <span class="process-step">4</span>
+        <h3 class="process-title">Fill And Answer</h3>
+        <p class="body-copy">Use saved profile data, custom answers, and exact overrides for brittle dropdowns and checkbox-style questions.</p>
+      </div>
+      <div class="process-card reveal" style="transition-delay:0.2s">
+        <div class="process-label">Review Outputs</div>
+        <span class="process-step">5</span>
+        <h3 class="process-title">Review Output</h3>
+        <p class="body-copy">Save screenshots, `jobs.csv`, and `logs.csv`, then review the completed dry-run state before moving forward.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-wrap">
+    <div class="sec-label reveal">
+      <span class="sec-num">04 //</span>
+      <h2 class="sec-title">See It In Action</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="detail-grid">
+      <div class="content-card reveal">
+        <p class="body-copy">The demo shows the real workflow: browser startup, Greenhouse login, board navigation, auto-filled questions, and the dry-run review state.</p>
+        <div class="hero-cta">
+          <a href="https://youtu.be/ziqVJKnnpzw" class="btn btn-glow" target="_blank" rel="noopener noreferrer">Click To Watch Demo</a>
+        </div>
+      </div>
+      <div class="content-card reveal" style="transition-delay:0.1s">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/ziqVJKnnpzw"
+            title="Greenhouse Job Bot Demo"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-wrap">
+    <div class="sec-label reveal">
+      <span class="sec-num">05 //</span>
+      <h2 class="sec-title">Input Vs Output Example</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="detail-grid">
+      <div class="content-card reveal">
+        <h3 class="process-title">Before Submit</h3>
+        <img class="detail-image" src="assets/greenhouse-before-submit-final.png" alt="Greenhouse Job Bot before submit screenshot"/>
+      </div>
+      <div class="content-card reveal" style="transition-delay:0.1s">
+        <h3 class="process-title">After Review</h3>
+        <img class="detail-image" src="assets/greenhouse-after-review-final.png" alt="Greenhouse Job Bot after review screenshot"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-wrap">
+    <div class="sec-label reveal">
+      <span class="sec-num">06 //</span>
+      <h2 class="sec-title">Explore The Code</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="detail-grid">
+      <div class="content-card reveal code-summary-card">
+        <p class="body-copy">The codebase is split into focused layers so browser control, form handling, platform logic, and runtime setup stay easy to debug and extend.</p>
+        <ul class="detail-list">
+          <li><strong>FormFiller</strong> encapsulates form interactions and answer memory</li>
+          <li><strong>Greenhouse</strong> owns login, dashboard navigation, job search, and apply flow</li>
+          <li><strong>main()</strong> starts the browser, loads config, and wires the bot together</li>
+          <li><strong>ApplicationService</strong> persists config, CSV outputs, and event logs</li>
+        </ul>
+        <div class="hero-cta">
+          <a href="https://github.com/Migu22/job_bot_greenhouse" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Check Out The Repository</a>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.1s">
+        <div class="code-grid">
+          <div class="content-card code-card">
+            <div class="process-label">core/form_filler.py</div>
+            <h3 class="process-title">Form Automation Layer</h3>
+            <p class="body-copy">This class holds the reusable form logic so platform code can call high-level fill and submit methods instead of repeating selector handling everywhere.</p>
+            <div class="code-block"># Form automation helpers.
+# This module encapsulates application form interactions so platform workflow
+# code can call high-level methods (fill + submit) without selector retry logic
+# everywhere.
+
+import json
+import os
+import re
+import time
+from pathlib import Path
+
+from playwright.sync_api import Page, TimeoutError as PlaywrightTimeoutError
+
+from core.logger import get_logger
+
+logger = get_logger()
+
+
+class FormFiller:
+    # Fill and submit application forms using resilient selector fallbacks.
+
+    def __init__(self, page: Page, user_data: dict):
+        self.page = page
+        self.user_data = user_data
+        self.answer_memory_path = "data/custom_answer_memory.json"
+        self.answer_memory = self._load_answer_memory()</div>
+          </div>
+
+          <div class="content-card code-card">
+            <div class="process-label">platforms/greenhouse.py</div>
+            <h3 class="process-title">Greenhouse Workflow Layer</h3>
+            <p class="body-copy">This class owns the Greenhouse-specific behavior: login, dashboard navigation, searching, filtering, job iteration, apply handling, and step-level logging.</p>
+            <div class="code-block"># Greenhouse platform automation workflow.
+# This module owns end-to-end Greenhouse-specific behavior:
+# - login and dashboard navigation
+# - search, location, and filters
+# - job-card discovery and iteration
+# - apply-button handling + form fill + submit (or dry-run simulation)
+# - structured step logging for troubleshooting
+
+import time
+
+from playwright.sync_api import Page
+
+from core.form_filler import FormFiller
+from core.logger import get_logger
+from platforms.base_platform import BasePlatform
+from services.application_service import ApplicationService
+
+logger = get_logger()
+
+
+# Main platform bot implementation.
+class Greenhouse(BasePlatform):
+    DASHBOARD_URL = "https://my.greenhouse.io/dashboard"
+
+    def __init__(
+        self, page: Page, rate_limiter, user_data: dict, dry_run: bool = False
+    ):
+        super().__init__(None, rate_limiter)
+        self.page = page
+        self.user_data = user_data
+        self.application_limit = user_data.get("application_limit_per_run", 10)
+        self.jobs_processed = 0
+        self.applications_submitted = 0
+        self.visited_urls = set()
+        self.form_filler = FormFiller(page, user_data)
+        self.app_service = ApplicationService()
+        self.dry_run = dry_run</div>
+          </div>
+
+          <div class="content-card code-card code-card-wide">
+            <div class="process-label">job_bot/main.py</div>
+            <h3 class="process-title">Runtime Entry Point</h3>
+            <p class="body-copy">The main entry point parses run flags, loads user configuration, starts the browser, and hands off execution to the Greenhouse bot.</p>
+            <div class="code-block">def main():
+    # Run one bot session from startup to summary output.
+    args = parse_args()
+
+    # Startup banner + mode marker.
+    logger.info("=" * 60)
+    logger.info(" GREENHOUSE AUTO-APPLY BOT - STARTING")
+    logger.info("=" * 60)
+    logger.info(f"Mode: {'DRY RUN' if args.dry_run else 'LIVE RUN'}")
+
+    # Required runtime folder for screenshots.
+    os.makedirs("screenshots", exist_ok=True)
+
+    # Load user config and initialize local services.
+    app_service = ApplicationService()
+    dashboard = DashboardService()
+    user_data = app_service.load_user_data()
+
+    # Hard-stop if resume path cannot be resolved.
+    if not user_data.get("resume_path"):
+        logger.error(
+            "resume_path is missing (set RESUME_PATH in .env or resume_path in user_data.json). Stopping."
+        )
+        return
+
+    # Start browser and pacing helpers.
+    browser = BrowserManager(headless=args.headless, slow_mo=80)
+    page = browser.start()
+    rate_limiter = RateLimiter(min_delay=2.0, max_delay=5.0)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<footer>
+  <span><span class="status-dot"></span>Open to opportunities - 2026</span>
+  <span>Designed and built by Mriganshu Malla</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
