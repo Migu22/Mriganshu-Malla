@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Powered Tutor - Mriganshu Malla</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div id="loader">
+  <h1 class="loader-title">Loading Project</h1>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<nav>
+  <a href="index.html#hero" class="logo">Home</a>
+  <ul class="nav-links">
+    <li><a href="index.html#projects" class="active">Projects</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="resume.html">Resume</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-content">
+    <div class="hero-badge">Project Detail</div>
+    <h1 class="page-title">AI Powered Tutor</h1>
+    <p class="page-subtitle">FastAPI and Streamlit mentor app with tutor chat, uploaded-note retrieval, workspace coaching, study planning, resume feedback, project recommendations, certification suggestions, and career roadmaps.</p>
+    <div class="hero-cta">
+      <a href="https://github.com/Migu22/ai_powered_tutor-mentor-githubrepo" class="btn btn-glow" target="_blank" rel="noopener noreferrer">View GitHub</a>
+      <a href="https://www.youtube.com/watch?v=K64ar-FKfQ0" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Watch Demo</a>
+      <a href="index.html#projects" class="btn btn-outline">Back to Projects</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-wrap">
+    <div class="sec-label reveal">
+      <span class="sec-num">01 //</span>
+      <h2 class="sec-title">Overview</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="detail-grid">
+      <div class="content-card reveal overview-card-centered">
+        <p class="body-copy"><strong>Student-focused AI mentor for learning and career prep.</strong></p>
+        <p class="body-copy">AI Powered Tutor is a full-stack learning assistant built with FastAPI and Streamlit. It gives CS students one workspace for asking technical questions, uploading notes for retrieval-based help, drafting ideas in a workspace panel, creating study plans, reviewing resumes, discovering portfolio project ideas, finding certifications, and generating role-based roadmaps.</p>
+        <p class="body-copy">The project is designed to stay useful even in imperfect local environments. If no valid OpenAI key is configured, the app falls back gracefully so the full UI and backend flow can still be tested. When the key and local retrieval stack are available, the tutor can ground answers in uploaded documents through a Chroma-backed RAG flow.</p>
+        <ul class="detail-list">
+          <li>Combines FastAPI routes with a Streamlit learning workspace</li>
+          <li>Supports uploaded PDF, DOCX, and TXT notes for RAG-based tutoring</li>
+          <li>Includes study-plan, resume, project, certification, and roadmap tools</li>
+          <li>Preserves session-based chat history for more natural follow-up questions</li>
+          <li>Supports workspace-based explain and improve flows for code, notes, or drafts</li>
+          <li>Falls back cleanly when the OpenAI key or local embedding model is unavailable</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-wrap">
+    <div class="sec-label reveal">
+      <span class="sec-num">02 //</span>
+      <h2 class="sec-title">What Problem Is It Solving?</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="detail-grid">
+      <div class="content-card reveal">
+        <p class="body-copy">Students often switch between too many disconnected tools while learning: one app for notes, another for Q and A, another for project ideas, another for resume review, and still another for planning what to learn next. That fragmentation slows momentum and makes it harder to turn questions into practical progress.</p>
+        <ul class="detail-list">
+          <li>Study help, document help, and career guidance usually live in separate tools</li>
+          <li>Uploaded notes are often ignored instead of used as learning context</li>
+          <li>Students need beginner-friendly explanations, actionable feedback, and role-based next steps</li>
+          <li>Local testing becomes harder when external AI services are unavailable</li>
+        </ul>
+      </div>
+      <div class="content-card reveal" style="transition-delay:0.1s">
+        <p class="body-copy">The harder engineering problem was making the experience resilient. The app had to support a polished frontend, multiple backend tools, retrieval over uploaded notes, quick follow-up chat actions, and useful fallback behavior instead of simply breaking when a key or embedding model was missing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-wrap">
+    <div class="sec-label reveal">
+      <span class="sec-num">03 //</span>
+      <h2 class="sec-title">Solution</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="content-card reveal section-intro">
+      <p class="body-copy">AI Powered Tutor turns the student workflow into a straightforward 5-step system. Start a session, upload notes, ask grounded questions, work inside the workspace panel, switch into career tools, and keep everything in one interface without losing context.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-card reveal">
+        <div class="process-label">Streamlit Frontend</div>
+        <span class="process-step">1</span>
+        <h3 class="process-title">Start Session</h3>
+        <p class="body-copy">Open the tutor workspace, create a session id, and choose learning mode, difficulty, and response detail from the sidebar.</p>
+      </div>
+      <div class="process-card reveal" style="transition-delay:0.05s">
+        <div class="process-label">Upload Flow</div>
+        <span class="process-step">2</span>
+        <h3 class="process-title">Add Notes</h3>
+        <p class="body-copy">Upload PDF, DOCX, or TXT learning materials so the backend can parse, chunk, and index them for retrieval.</p>
+      </div>
+      <div class="process-card reveal" style="transition-delay:0.1s">
+        <div class="process-label">Tutor Chat</div>
+        <span class="process-step">3</span>
+        <h3 class="process-title">Ask Questions</h3>
+        <p class="body-copy">Send questions through the FastAPI chat route, combine chat history with retrieved context when available, and return tutor-style responses.</p>
+      </div>
+      <div class="process-card reveal" style="transition-delay:0.15s">
+        <div class="process-label">Career Tools</div>
+        <span class="process-step">4</span>
+        <h3 class="process-title">Generate Guidance</h3>
+        <p class="body-copy">Use dedicated endpoints for study plans, resume feedback, project ideas, certifications, and role-based roadmaps.</p>
+      </div>
+      <div class="process-card reveal" style="transition-delay:0.2s">
+        <div class="process-label">Fallback Safety</div>
+        <span class="process-step">5</span>
+        <h3 class="process-title">Stay Usable</h3>
+        <p class="body-copy">Return helpful fallback responses when the OpenAI key or local embedding model is not configured, so the app still remains demoable and testable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-wrap">
+    <div class="sec-label reveal">
+      <span class="sec-num">04 //</span>
+      <h2 class="sec-title">See It In Action</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="detail-grid">
+      <div class="content-card reveal">
+        <p class="body-copy">This demo captures the tutor workflow in action, including the student-facing interface, guided learning controls, note uploads, workspace assistance, and the broader mentor-tool experience built around chat and career support.</p>
+        <p class="body-copy overview-note">The project page now uses the public YouTube demo so visitors can watch the walkthrough without depending on a local repo asset.</p>
+        <div class="hero-cta">
+          <a href="https://www.youtube.com/watch?v=K64ar-FKfQ0" class="btn btn-glow" target="_blank" rel="noopener noreferrer">Click To Watch Demo</a>
+        </div>
+      </div>
+      <div class="content-card reveal" style="transition-delay:0.1s">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/K64ar-FKfQ0"
+            title="AI Powered Tutor Demo"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-wrap">
+    <div class="sec-label reveal">
+      <span class="sec-num">05 //</span>
+      <h2 class="sec-title">Input Vs Output Example</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="detail-grid">
+      <div class="content-card reveal">
+        <h3 class="process-title">Student Input</h3>
+        <ul class="detail-list">
+          <li>Students can ask tutor-style questions directly in chat</li>
+          <li>Uploaded PDFs, DOCX files, and TXT notes can become retrieval context</li>
+          <li>The workspace accepts code, notes, or rough drafts for explain and improve actions</li>
+          <li>Study topics, resumes, skills, goals, and target roles can all be submitted as structured inputs</li>
+        </ul>
+      </div>
+      <div class="content-card reveal" style="transition-delay:0.1s">
+        <h3 class="process-title">Platform Output</h3>
+        <ul class="detail-list">
+          <li>Returns grounded tutor responses with quick follow-up prompts</li>
+          <li>Generates study plans with structured week-by-week breakdowns</li>
+          <li>Produces resume feedback, project ideas, certification suggestions, and career roadmaps</li>
+          <li>Keeps the same guided workflow available even when the app falls back without a live OpenAI key</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-wrap">
+    <div class="sec-label reveal">
+      <span class="sec-num">06 //</span>
+      <h2 class="sec-title">Explore The Code</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="detail-grid">
+      <div class="content-card reveal code-summary-card">
+        <p class="body-copy">The codebase is split into clean layers so API routing, frontend interaction, retrieval, prompt handling, and model access stay separate and easier to maintain.</p>
+        <ul class="detail-list">
+          <li><strong>routes.py</strong> defines the FastAPI endpoints for chat, uploads, and all tutor tools</li>
+          <li><strong>streamlit_app.py</strong> owns the student-facing workflow and interaction design</li>
+          <li><strong>retriever.py</strong> manages local sentence-transformer embeddings and Chroma lookup</li>
+          <li><strong>llm_client.py</strong> centralizes OpenAI calls plus graceful fallback behavior</li>
+        </ul>
+        <div class="hero-cta">
+          <a href="https://github.com/Migu22/ai_powered_tutor-mentor-githubrepo" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Check Out The Repository</a>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.1s">
+        <div class="code-grid">
+          <div class="content-card code-card">
+            <div class="process-label">ai_powered_tutor/app/routes.py</div>
+            <h3 class="process-title">API Layer</h3>
+            <p class="body-copy">This router handles the core tutoring flows: chat requests, note uploads, study-plan generation, resume analysis, project recommendations, certification suggestions, and roadmaps.</p>
+            <div class="code-block">from fastapi import APIRouter, UploadFile, File, Form, HTTPException
+
+from ai_powered_tutor.rag.ingest import ingest_file
+from ai_powered_tutor.rag.generator import generate_response
+from ai_powered_tutor.services.study_plan import generate_study_plan
+from ai_powered_tutor.services.resume_analyzer import analyze_resume
+from ai_powered_tutor.services.project_recommender import recommend_projects
+from ai_powered_tutor.services.cert_recommender import recommend_certifications
+from ai_powered_tutor.services.roadmap_generator import generate_roadmap
+
+router = APIRouter()
+
+
+@router.post("/chat")
+async def chat(message: str = Form(...), session_id: str = Form(...)):
+    history = get_history(session_id)
+    response = generate_response(message, history)
+    add_message(session_id, "user", message)
+    add_message(session_id, "assistant", response)
+    return {"response": response}</div>
+          </div>
+
+          <div class="content-card code-card">
+            <div class="process-label">ai_powered_tutor/frontend/streamlit_app.py</div>
+            <h3 class="process-title">Frontend Workspace</h3>
+            <p class="body-copy">The Streamlit UI wraps the backend with a more guided student experience, including mode selection, difficulty controls, uploads, quick follow-up actions, and dedicated tabs for each tool.</p>
+            <div class="code-block">API = "http://127.0.0.1:8000"
+
+MODE_INSTRUCTIONS = {
+    "Explain": "Explain clearly, step by step, and connect ideas to first principles.",
+    "Quiz": "Turn this into an interactive quiz with short checks for understanding.",
+    "Socratic": "Teach using guided questions before giving the answer directly.",
+}
+
+st.set_page_config(
+    page_title="AI CS Student Mentor",
+    page_icon="🎓",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+app_tabs = st.tabs(["Chat", "Study Plan", "Resume", "Projects", "Roadmap"])</div>
+          </div>
+
+          <div class="content-card code-card code-card-wide">
+            <div class="process-label">ai_powered_tutor/rag/retriever.py + utils/llm_client.py</div>
+            <h3 class="process-title">Retrieval And Fallback Layer</h3>
+            <p class="body-copy">The app loads a local sentence-transformer embedding model for Chroma retrieval when available, and falls back to a safe response path when external AI or local embedding dependencies are unavailable.</p>
+            <div class="code-block">class LocalSentenceTransformerEmbeddings(Embeddings):
+    def __init__(self, model_name: str) -> None:
+        self.model = SentenceTransformer(model_name, local_files_only=True)
+
+
+def get_relevant_context(query: str) -> list[str]:
+    try:
+        results = get_db().similarity_search(query, k=TOP_K_RESULTS)
+    except Exception:
+        return []
+    return [doc.page_content for doc in results]
+
+
+def _fallback_response(messages: list[dict[str, Any]]) -> str:
+    return (
+        "The chatbot is wired up correctly, but it is running in fallback mode "
+        "because `OPENAI_API_KEY` is not configured yet."
+    )</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<footer>
+  <span><span class="status-dot"></span>Open to opportunities - 2026</span>
+  <span>Designed and built by Mriganshu Malla</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
